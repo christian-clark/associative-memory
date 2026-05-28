@@ -1,0 +1,26 @@
+class: "CbrRnnM"
+
+#train_path: "data/wiki.train.txt"
+train_path: "data/wiki.train.10k.txt"
+valid_path: "data/wiki.valid.txt"
+use_bpe: true
+tokenizer_path: "data/vocab.json"
+
+model:
+  d_model: 256
+  d_qk: 256
+  d_v: 256
+  d_hid: 256
+  rope_base: 500.0
+  update_weight: 0.001
+
+training:
+  log: "log.txt"
+  seed: 42
+  batch_size: 32
+  sequence_length: 256
+  epochs: 20
+  learning_rate: 0.001
+  best_weights_fn: "weights_best.pth"
+  final_weights_fn: "weights_final.pth"
+  config_fn: "config.yml"

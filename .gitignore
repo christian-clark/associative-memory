@@ -1,0 +1,8 @@
+__pycache__/*
+rt_corpora/*
+rt_predictors/*
+slurm/*
+logs/*
+data/wiki.train.10k.txt
+models/*
+data/*
