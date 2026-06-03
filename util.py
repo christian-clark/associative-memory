@@ -77,7 +77,6 @@ def load_model(model_dir, vocab_size, config=None, load_state_dict=True):
     
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    # TODO continue here
     if model_class == "CbrRnn":
         model = CbrRnn(vocab_size, embed_dim, d_qk, d_v, d_hid, seq_len, rope_base )
     elif model_class == "CbrRnnM":

@@ -74,8 +74,7 @@ class CbrRnnMJITLoop(CbrRnnJITLoop):
 class CbrRnnM(CbrRnn):
     def __init__(self, vocab_size, embed_dim, d_qk, d_v, d_hid, max_seq_len, rope_base, update_weight):
         super().__init__(vocab_size, embed_dim, d_qk, d_v, d_hid, max_seq_len, rope_base)
-        self.d_qk = d_qk
-        self.d_v = d_v
+        self.update_weight = update_weight
         self.rnn = torch.jit.script(CbrRnnMJITLoop(CbrRnnMCell(
             embed_dim, d_qk, d_v, d_hid, update_weight
         ))) 

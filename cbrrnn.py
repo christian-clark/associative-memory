@@ -4,6 +4,8 @@ import torch.nn.functional as F
 import math
 from typing import List
 
+from huggingface_hub import PyTorchModelHubMixin
+
 
 class CbrRnnCell(nn.Module):
     def __init__(self, d_model, d_qk, d_v, d_hid):
@@ -130,11 +132,20 @@ class CbrRnnJITLoop(nn.Module):
         return torch.stack(hiddens), torch.stack(mem_updates) # [seq_len, batch, d_hid], [seq_len, batch]
 
 
-class CbrRnn(nn.Module):
+#class CbrRnn(nn.Module):
+class CbrRnn(
+    nn.Module,
+    PyTorchModelHubMixin
+):
     def __init__(self, vocab_size, embed_dim, d_qk, d_v, d_hid, max_seq_len, rope_base):
         super().__init__()
+        self.vocab_size = vocab_size
         self.embed_dim = embed_dim
+        self.d_qk = d_qk
+        self.d_v = d_v
         self.d_hid = d_hid
+        self.max_seq_len = max_seq_len
+        self.rope_base = rope_base
         
         self.embedding = nn.Embedding(vocab_size, embed_dim)
         

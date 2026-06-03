@@ -14,16 +14,8 @@ def calculate_update(model, corpus):
     with open(config, "r") as f:
         config = yaml.safe_load(f)
 
-#    model_class = config["class"]
-#    best_weights_fn = config["training"]["best_weights_fn"]
-#    model_path = os.path.join(model, best_weights_fn)
     seq_len = config["training"]["sequence_length"]
     stride = seq_len // 2  # The window slides by half the sequence length
-#    embed_dim = config["model"]["d_model"]
-#    d_qk = config["model"]["d_qk"]
-#    d_v = config["model"]["d_v"]
-#    d_hid = config["model"]["d_hid"]
-#    rope_base = config["model"]["rope_base"]
     assert config["use_bpe"], "surprisal script assumes BPE is used"
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -35,8 +27,6 @@ def calculate_update(model, corpus):
     # Get special token IDs
     bos_idx = tokenizer.token_to_id("<BOS>")
     eos_idx = tokenizer.token_to_id("<EOS>")
-    print("bos idx:", bos_idx, file=sys.stderr)
-
     model = load_model(model, vocab_size)
         
     def process_article(text_chunk):
